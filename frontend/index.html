@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BatteryIQ | Battery Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8"></script>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h1>Battery<span>IQ</span></h1>
+
+        <p class="subtitle">
+            Battery Intelligence Platform
+        </p>
+
+        <nav>
+
+            <a href="#overview">◈ Dashboard</a>
+
+            <a href="#analytics">◈ Battery Analytics</a>
+
+            <a href="#performance">◈ Model Performance</a>
+
+            <a href="#about">◈ About Project</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            Lithium-ion Research Prototype
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header id="overview">
+
+            <div>
+
+                <p class="eyebrow">
+                    ENERGY INTELLIGENCE SYSTEM
+                </p>
+
+                <h2>Battery Health Dashboard</h2>
+
+                <p>
+                    AI-powered degradation and life analysis
+                </p>
+
+            </div>
+
+            <div class="badge">
+                ● Research Dataset
+            </div>
+
+        </header>
+
+        <section class="controls">
+
+            <label for="batterySelect">
+                Select Battery Cell
+            </label>
+
+            <select id="batterySelect"></select>
+
+            <button onclick="loadBattery()">
+                Analyse Battery
+            </button>
+
+            <button onclick="downloadReport()">
+                Download Report
+            </button>
+
+        </section>
+
+        <p id="errorMessage" role="alert"></p>
+
+        <section class="cards">
+
+            <article class="card">
+
+                <p>State of Health</p>
+
+                <h2 id="soh">--</h2>
+
+                <small>Measured capacity retention</small>
+
+            </article>
+
+            <article class="card">
+
+                <p>Predicted Next-Cycle Health</p>
+
+                <h2 id="predictedSoh">--</h2>
+
+                <small>Random Forest forecast</small>
+
+            </article>
+
+            <article class="card">
+
+                <p>Remaining Useful Life</p>
+
+                <h2 id="rul">--</h2>
+
+                <small>Estimated cycles to threshold</small>
+
+            </article>
+
+            <article class="card">
+
+                <p>Test Temperature</p>
+
+                <h2 id="temperature">--</h2>
+
+                <small>Recorded test condition</small>
+
+            </article>
+
+            <article class="card">
+
+                <p>Discharge Capacity</p>
+
+                <h2 id="capacity">--</h2>
+
+                <small>Ampere-hour measurement</small>
+
+            </article>
+
+            <article class="card">
+
+                <p>Maximum Voltage</p>
+
+                <h2 id="voltage">--</h2>
+
+                <small>Recorded cycle voltage</small>
+
+            </article>
+
+        </section>
+
+        <section class="status-panel">
+
+            <div>
+
+                <p>Battery Condition</p>
+
+                <h3 id="status">--</h3>
+
+            </div>
+
+            <div>
+
+                <p>Recorded Cycle</p>
+
+                <h3 id="cycle">--</h3>
+
+            </div>
+
+        </section>
+
+        <section id="analytics" class="charts">
+
+            <article class="chart-card">
+
+                <h3>Battery Capacity Degradation</h3>
+
+                <canvas id="capacityChart"></canvas>
+
+            </article>
+
+            <article class="chart-card">
+
+                <h3>State of Health Trend</h3>
+
+                <canvas id="healthChart"></canvas>
+
+            </article>
+
+            <article class="chart-card wide">
+
+                <h3>Voltage Performance</h3>
+
+                <canvas id="voltageChart"></canvas>
+
+            </article>
+
+        </section>
+
+        <section id="performance" class="panel">
+
+            <h2>Machine Learning Performance</h2>
+
+            <div id="metrics"></div>
+
+        </section>
+
+        <section id="about" class="panel">
+
+            <h2>About BatteryIQ</h2>
+
+            <p>
+
+                BatteryIQ is an independent research
+                prototype developed using Python,
+                Flask and Machine Learning to analyse
+                lithium-ion battery degradation.
+
+            </p>
+
+            <p>
+
+                Predictions are experimental estimates,
+                not certified battery safety assessments.
+
+            </p>
+
+        </section>
+
+        <footer>
+
+            BatteryIQ © 2026 |
+            Lithium-ion Battery Analytics Project
+
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}">
+    </script>
+
+</body>
+
+</html>
